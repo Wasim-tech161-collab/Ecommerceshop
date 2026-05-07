@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+*.db
+*.sqlite
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+logs/
+*.log

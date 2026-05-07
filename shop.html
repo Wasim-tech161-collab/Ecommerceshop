@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHub - Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .navbar { background: #2c3e50; color: white; padding: 1rem 2rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .cart-btn { background: #e74c3c; color: white; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; }
+        .hero { background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-align: center; padding: 3rem; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        h2 { text-align: center; margin-bottom: 2rem; color: #2c3e50; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .product-card { background: white; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img { width: 150px; height: 150px; object-fit: contain; }
+        .product-card .price { color: #e67e22; font-size: 1.3rem; font-weight: bold; margin: 0.5rem 0; }
+        .product-card button { background: #3498db; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+        .product-card button:hover { background: #2980b9; }
+        .footer { background: #2c3e50; color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+        .loading { text-align: center; padding: 3rem; color: #666; }
+        @media (max-width: 768px) { .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="nav-container"><div class="logo">🛒 ElectroHub</div><a href="#" class="cart-btn" id="cartBtn">🛍️ Cart (<span id="cartCount">0</span>)</a></div></nav>
+    <div class="hero"><h1>Welcome to ElectroHub</h1><p>Discover amazing products at best prices</p></div>
+    <div class="container"><h2>Our Products</h2><div class="products-grid" id="productsGrid"><div class="loading">Loading products...</div></div></div>
+    <footer class="footer"><p>&copy; 2025 ElectroHub. All rights reserved.</p></footer>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_URL}/api/products`);
+                const products = await response.json();
+                const grid = document.getElementById('productsGrid');
+                if (!products.length) { grid.innerHTML = '<div class="loading">No products. Please seed database first!</div>'; return; }
+                grid.innerHTML = products.map(p => `<div class="product-card"><img src="${p.image}" onerror="this.src='https://via.placeholder.com/150'"><h3>${p.title.substring(0, 40)}</h3><div class="price">$${p.price}</div><button onclick='addToCart(${JSON.stringify(p).replace(/'/g, "\\'")})'>Add to Cart</button></div>`).join('');
+            } catch(e) { document.getElementById('productsGrid').innerHTML = '<div class="loading">❌ Error loading products. Make sure backend is running.</div>'; }
+        }
+        
+        function addToCart(p) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            let existing = cart.find(i => i.id === p.id);
+            existing ? existing.quantity = (existing.quantity || 1) + 1 : cart.push({...p, quantity: 1});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`✅ Added to cart!`);
+        }
+        
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            let count = cart.reduce((s,i) => s + (i.quantity || 1), 0);
+            document.getElementById('cartCount').innerText = count;
+        }
+        
+        document.getElementById('cartBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (!cart.length) alert('Cart is empty!');
+            else { let total = cart.reduce((s,i) => s + (i.price * (i.quantity || 1)), 0); alert(`Total items: ${cart.reduce((s,i)=>s+(i.quantity||1),0)}\nTotal: $${total.toFixed(2)}`); }
+        });
+        
+        loadProducts();
+        updateCartCount();
+    </script>
+</body>
+</html>

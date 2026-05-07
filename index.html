@@ -1,0 +1,160 @@
+gi<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHub - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">🛒 ElectroHub</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </a>
+                <div id="authButtons">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="register.html" class="btn-register">Register</a>
+                </div>
+                <div id="userMenu" style="display:none;">
+                    <span id="userName"></span>
+                    <button id="logoutBtn" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to ElectroHub</h1>
+            <p>Best deals on electronics, fashion & more</p>
+            <a href="products.html" class="btn-hero">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="products-grid" id="featuredProducts"></div>
+        </div>
+    </section>
+
+    <section class="arrivals-bestsellers">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h2>New Arrivals</h2>
+                    <div class="products-grid" id="newArrivals"></div>
+                </div>
+                <div class="col">
+                    <h2>Best Sellers</h2>
+                    <div class="products-grid" id="bestSellers"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <p>"Amazing quality and fast shipping!"</p>
+                    <h4>- Alex Johnson</h4>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Best e-commerce experience ever!"</p>
+                    <h4>- Sarah Williams</h4>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Great customer support and easy returns!"</p>
+                    <h4>- Michael Brown</h4>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star" style="color: #f39c12;"></i>
+                    <i class="fas fa-star-half-alt" style="color: #f39c12;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get the latest updates on new products and offers</p>
+            <form id="newsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p>ElectroHub is your one-stop shop for premium electronics and lifestyle products.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p>Email: support@electrohub.com</p>
+                    <p>Phone: +1 234 567 890</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Sign up for exclusive deals.</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2025 ElectroHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Load products on home page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts('featuredProducts', 4);
+            loadProducts('newArrivals', 4);
+            loadProducts('bestSellers', 4);
+        });
+    </script>
+</body>
+</html>
